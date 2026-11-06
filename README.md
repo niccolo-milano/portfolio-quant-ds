@@ -30,7 +30,7 @@ The portfolio is organized as a progressive sequence of exercises and projects, 
 |---|---|---|---|
 | [Rule-Based Stock Screener](project01-stock-screener/) | Financial data analysis and rule-based screening of 15 equities | DuckDB SQL window functions, point-in-time feature engineering, rolling monthly evaluation | Completed |
 | [Cross-Sectional Return Direction Classifier](project02-credit-risk/) | Supervised learning on a stock panel with temporal validation | scikit-learn pipelines, custom walk-forward cross-validation, SHAP, gradient boosting challenger | Completed |
-| [Volatility Forecasting & VaR Backtesting](project03-volatility-forecast/) | Volatility forecasting on European indices and EUR/USD | GARCH and GJR-GARCH, HAR-type regressions, QLIKE with block-bootstrap intervals | In progress (phases 1–2 of 3) |
+| [Volatility Forecasting & VaR Backtesting](project03-volatility-forecast/) | Volatility forecasting on European indices and EUR/USD | GARCH and GJR-GARCH, HAR-type regressions, QLIKE with block-bootstrap intervals | Completed |
 
 Planned next: portfolio optimization and risk models, followed by a final, more ambitious project.
 
@@ -38,7 +38,7 @@ Planned next: portfolio optimization and risk models, followed by a final, more 
 
 - **Project 01:** a rule-based screener that selects about 29% of stock-month observations; the most volatile stocks in the universe are never selected, as a direct consequence of the filter design.
 - **Project 02:** no out-of-sample predictive skill could be detected (test ROC-AUC 0.524). The project documents this negative result, with interpretability and a gradient boosting challenger used as checks.
-- **Project 03:** on the two equity indices, GJR-GARCH has lower QLIKE than GARCH, while on EUR/USD no difference is detectable. A HAR-type model fitted on a range-based proxy does better on some comparisons, but the edge comes from its High/Low input rather than from the model structure.
+- **Project 03:** walk-forward volatility forecasts and 95%/99% VaR backtests on two European equity indices and EUR/USD. GJR-GARCH has lower QLIKE than GARCH on the indices (no detectable difference on EUR/USD), and the edge of a range-based HAR model comes from its High/Low input, not from the model structure. In the VaR backtest the GARCH family shows no evidence of clustered exceptions but, at 99%, has more exceptions than nominal on both indices (20–27 vs about 15).
 
 ## Technologies & Tools
 
@@ -64,7 +64,7 @@ portfolio-quant-ds/
 ├── week01-fundamentals/           # Foundational Python, NumPy & Pandas
 ├── week02-sql-analysis/           # Foundational SQL & DuckDB Market Data Engine
 ├── project01-stock-screener/      # Applied project 1: rule-based screener
-├── project02-credit-risk/         # Applied project 2: return direction classifier
+├── project02-return-classifier/         # Applied project 2: return direction classifier
 └── project03-volatility-forecast/ # Applied project 3: volatility forecasting
 ```
 
@@ -75,7 +75,7 @@ portfolio-quant-ds/
 - [x] Data analysis fundamentals (Python, pandas, NumPy, SQL)
 - [x] Applied Project 1: Rule-Based Stock Screener
 - [x] Applied Project 2: Cross-Sectional Return Direction Classifier
-- [ ] Applied Project 3: Volatility Forecasting & VaR Backtesting (phases 1–2 done, VaR backtest pending)
+- [x] Applied Project 3: Volatility Forecasting & VaR Backtesting
 - [ ] Further projects: portfolio optimization and risk models
 
 ## Contact
